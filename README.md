@@ -5,5 +5,5 @@
 ## Set up
 
 ```bash
-pimp clone module pimp://swww
+pimp clone module swww
 ```
