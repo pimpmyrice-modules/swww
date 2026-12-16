@@ -1,10 +1,9 @@
 # yaml-language-server: $schema=../../.json_schemas/module.json
 
 os:
-  - linux
+-   linux
 
-run:
-  - action: shell
-    command:
-      'swww img --transition-step 40 --transition-type simple --resize {% set
-      bgmodes = {"fill": "crop", "fit": "fit"} %} {{bgmodes[wallpaper.mode]}} "{{wallpaper.path}}"'
+on_events:
+    theme_apply:
+    -   action: shell
+        command: 'swww img --transition-step 40 --transition-type simple --resize {% set bgmodes = {"fill": "crop", "fit": "fit"} %} {{bgmodes[wallpaper.mode]}} "{{wallpaper.path}}"'
