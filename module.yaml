@@ -2,8 +2,7 @@
 
 os:
 -   linux
-
 on_events:
     theme_apply:
     -   action: shell
-        command: 'swww img --transition-step 40 --transition-type simple --resize {% set bgmodes = {"fill": "crop", "fit": "fit"} %} {{bgmodes[wallpaper.mode]}} "{{wallpaper.path}}"'
+        command: awww img --transition-step 40 --transition-type simple --resize {{ "fit" if wallpaper.mode == "fit" else "crop" }} --fill-color {{ normal.bg.nohasha }} "{{ wallpaper.path }}"
